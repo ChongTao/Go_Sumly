@@ -29,7 +29,7 @@ a := 1 // 自动推断类型
    - **字典类型**：无序的键值对类型，用于存储键值对集合。
    - **通道类型**：引用类型，用于goroutine之间的通信。
    - **结构体类型**：由一组字段组成的复合数据类型，字段可以是任何数据类型。
-   - **接口类型：引用类型，定义了一组方法的集合，可以由任何实现了这些方法的类型实现。
+   - **接口类型**：引用类型，定义了一组方法的集合，可以由任何实现了这些方法的类型实现。
    - **函数类型**：表示函数签名的类型，可以用来定义函数变量或作为其他函数的参数和返回值。
 
 | 类型          | 长度(字节) | 默认值 | 说明                                      |
@@ -189,7 +189,7 @@ var p *string = &str
 tpye StuType int32
 
 const (
-	Type1 StuType = iota
+    Type1 StuType = iota
     Type2
     Type3
 )
@@ -250,11 +250,11 @@ gender := MALE
 
 switch gender {
     case FEMALE:
-    	fmt.Println("female")
+        fmt.Println("female")
     case MALE:
-    	fmt.Println("male")
+        fmt.Println("male")
     default:
-	    fmt.Println("unknown")
+        fmt.Println("unknown")
 }
 ```
 
@@ -296,7 +296,6 @@ Go语言中的函数可以有多个参数和多个返回值，参数和返回值
 
 ```go
 func funcName(param1 Type1, param2 Type2, ...)(return1 Type3,...) {
-    
 }
 ```
 
@@ -304,12 +303,12 @@ func funcName(param1 Type1, param2 Type2, ...)(return1 Type3,...) {
 
 ```go
 func add(num1 int, num2 int) int {
-	return num1 + num2
+    return num1 + num2
 }
 
 func main() {
-	ans := add(1, 3)
-	fmt.Println(ans)
+    ans := add(1, 3)
+    fmt.Println(ans)
 }
 ```
 
@@ -369,18 +368,18 @@ func main() {
 
 ```go
 func hello(name string) error {
-	if name == "" {
-		return errors.New("error: name is empty")
-	}
+    if name == "" {
+        return errors.New("error: name is empty")
+    }
 
-	fmt.Println("Hello " + name)
-	return nil
+    fmt.Println("Hello " + name)
+    return nil
 }
 
 func main() {
-	if err := hello(""); err == nil {
-		fmt.Println("error")
-	}
+    if err := hello(""); err == nil {
+        fmt.Println("error")
+    }
 }
 ```
 
@@ -388,13 +387,13 @@ error是能够预知的错误，但是也可能出现不可预知的错误，例
 
 ```go
 func get(index int) int {
-	arr := [3]int{2, 3, 4}
-	return arr[index]
+    arr := [3]int{2, 3, 4}
+    return arr[index]
 }
 
 func main() {
-	fmt.Println(get(5))
-	fmt.Println("finished")
+    fmt.Println(get(5))
+    fmt.Println("finished")
 }
 ```
 
@@ -402,19 +401,19 @@ Go 语言使用defer和recover进行捕获和恢复。
 
 ```go
 func process(index int) (ret int) {
-	defer func() {
-		if err := recover(); err != nil {
-			fmt.Println("arr index out")
-			ret = -1
-		}
-	}()
+    defer func() {
+        if err := recover(); err != nil {
+            fmt.Println("arr index out")
+            ret = -1
+        }
+    }()
 
-	nums := [3]int{1, 2, 3}
-	return nums[index]
+    nums := [3]int{1, 2, 3}
+    return nums[index]
 }
 
 func main() {
-	fmt.Println(process(42))
+    fmt.Println(process(42))
 }
 ```
 
@@ -430,21 +429,21 @@ go的结构体类似Java的class，在结构体中可以定义多个字段，方
 
 ```go
 type Student struct {
-	name string
-	age  int
+    name string
+    age  int
 }
 
 func (stu *Student) hello(person string) string {
-	return fmt.Sprintf("hello %s, I am %s", person, stu.name)
+    return fmt.Sprintf("hello %s, I am %s", person, stu.name)
 }
 
 func main() {
-	stu := &Student{
-		name: "Jack",
-	}
+    stu := &Student{
+        name: "Jack",
+    }
 
-	msg := stu.hello("Rose")
-	fmt.Println(msg)
+    msg := stu.hello("Rose")
+    fmt.Println(msg)
 }
 ```
 
@@ -460,34 +459,34 @@ stu := new(Student)
 
 ```go
 type Person interface {
-	getName() string
+    getName() string
 }
 
 type Teacher struct {
-	name string
-	age  int
+    name string
+    age  int
 }
 
 func (tea *Teacher) getName() string {
-	return tea.name
+    return tea.name
 }
 
 type Worker struct {
-	name string
-	age  int
+    name string
+    age  int
 }
 
 func (work *Worker) getName() string {
-	return work.name
+    return work.name
 }
 
 func main() {
-	var p Person = &Teacher{
-		name: "tom",
-		age:  28,
-	}
+    var p Person = &Teacher{
+        name: "tom",
+        age:  28,
+    }
 
-	fmt.Println(p.getName())
+    fmt.Println(p.getName())
 }
 ```
 
@@ -513,11 +512,11 @@ func main() {
 
 ```go
 func main() {
-	m := make(map[string]interface{})
+    m := make(map[string]interface{})
 
-	m["name"] = "Go"
-	m["age"] = 18
-	fmt.Println(m)
+    m["name"] = "Go"
+    m["age"] = 18
+    fmt.Println(m)
 }
 ```
 
@@ -543,18 +542,18 @@ Go 的 **`sync`** 包是标准库中用于**并发控制和同步**的核心组�
 var wg sync.WaitGroup
 
 func download(url string) {
-	fmt.Println("start download...")
-	time.Sleep(time.Second * 3)
-	wg.Done()
+    fmt.Println("start download...")
+    time.Sleep(time.Second * 3)
+    wg.Done()
 }
 
 func main() {
-	for i := 0; i < 3; i++ {
-		wg.Add(1)
-		go download("url" + string(rune(i+'0')))
-	}
-	wg.Wait()
-	fmt.Println("finish download")
+    for i := 0; i < 3; i++ {
+        wg.Add(1)
+        go download("url" + string(rune(i+'0')))
+    }
+    wg.Wait()
+    fmt.Println("finish download")
 }
 ```
 
@@ -584,21 +583,21 @@ func main() {
 var ch = make(chan string, 10)
 
 func download(url string) {
-	fmt.Println("start to download", url)
-	time.Sleep(time.Second * 3)
-	ch <- url // 将URL发送信道
+    fmt.Println("start to download", url)
+    time.Sleep(time.Second * 3)
+    ch <- url // 将URL发送信道
 }
 
 func main() {
-	for i := 0; i < 3; i++ {
-		go download("a.com" + string(rune(i+'0')))
-	}
+    for i := 0; i < 3; i++ {
+        go download("a.com" + string(rune(i+'0')))
+    }
 
-	for i := 0; i < 3; i++ {
-		msg := <-ch
-		fmt.Println("finish", msg)
-	}
-	fmt.Println("Done!")
+    for i := 0; i < 3; i++ {
+        msg := <-ch
+        fmt.Println("finish", msg)
+    }
+    fmt.Println("Done!")
 }
 ```
 
@@ -616,7 +615,7 @@ func main() {
 package main
 
 func add(num1 int, num2 int) int {
-	return num1 + num2
+    return num1 + num2
 }
 ```
 
@@ -627,9 +626,9 @@ package main
 import "testing"
 
 func TestAdd(t *testing.T) {
-	if ans := add(1, 2); ans != 3 {
-		t.Error("add(1, 2) should be equal to 3")
-	}
+    if ans := add(1, 2); ans != 3 {
+         t.Error("add(1, 2) should be equal to 3")
+    }
 }
 ```
 
