@@ -1,6 +1,6 @@
 # 一 Channel 介绍
 
-在Go语言中，**管道（Channel）**是一种特殊的类型，用于在不同的goroutine之间传递数据，是Go并发模型的核心，使用的是 **CSP（Communicating Sequential Processes）** 模型：**不要通过共享内存来通信，而要通过通信来共享内存。**具有以下特点：
+在Go语言中，**管道（Channel）** 是一种特殊的类型，用于在不同的goroutine之间传递数据，是Go并发模型的核心，使用的是 **CSP（Communicating Sequential Processes）** 模型：**不要通过共享内存来通信，而要通过通信来共享内存。** 具有以下特点：
 
 1. **类型安全**：Channel类型安全的管道，每一个Channel都是一个固定的类型，在编译期决定，不允许发送错类型。
 2. **线程安全**：Channel 在本质上是线程安全的队列（有锁 + 条件变量），其底层结构包含循环队列buffer、读等待队列(sudog结构)、写等待队列(sudog)、互斥锁、Channel是否关闭标志等。
@@ -106,9 +106,9 @@ func main() {
    ```go
    func chansend(c *hchan, ep unsafe.Pointer, block bool, callerpc uintptr) bool {
        if c.closed != 0 {
-   		unlock(&c.lock)
-   		panic(plainError("send on closed channel"))
-   	}
+           unlock(&c.lock)
+           panic(plainError("send on closed channel"))
+       }
    }
    ```
 
@@ -126,19 +126,19 @@ func main() {
 
    ```go
    func chanrecv(c *hchan, ep unsafe.Pointer, block bool) (selected, received bool) {
-   	if c.closed != 0 {
-   		if c.qcount == 0 {
-   			if raceenabled {
-   				raceacquire(c.raceaddr())
-   			}
-   			unlock(&c.lock)
-   			if ep != nil {
-   				typedmemclr(c.elemtype, ep)
-   			}
-   			return true, false
-   		}
-   		// The channel has been closed, but the channel's buffer have data.
-   	} 
+     if c.closed != 0 {
+       if c.qcount == 0 {
+         if raceenabled {
+             raceacquire(c.raceaddr())
+         }
+         unlock(&c.lock)
+         if ep != nil {
+             typedmemclr(c.elemtype, ep)
+         }
+         return true, false
+      }
+      // The channel has been closed, but the channel's buffer have data.
+     } 
    }
    ```
 
@@ -174,13 +174,13 @@ channel 是引用类型，仅声明 `var ch chan int` 时，ch 的值是 `nil`�
 
   ```go
   func chanrecv(c *hchan, ep unsafe.Pointer, block bool) (selected, received bool) {
-  	if c == nil {
-  		if !block {
-  			return
-  		}
-  		gopark(nil, nil, waitReasonChanReceiveNilChan, traceBlockForever, 2)
-  		throw("unreachable")
-  	}
+    if c == nil {
+      if !block {
+        return
+      }
+      gopark(nil, nil, waitReasonChanReceiveNilChan, traceBlockForever, 2)
+      throw("unreachable")
+    }
   }
   ```
 
@@ -199,13 +199,13 @@ channel 是引用类型，仅声明 `var ch chan int` 时，ch 的值是 `nil`�
 
   ```go
   func chansend(c *hchan, ep unsafe.Pointer, block bool, callerpc uintptr) bool {
-  	if c == nil {
-  		if !block {
-  			return false
-  		}
-  		gopark(nil, nil, waitReasonChanSendNilChan, traceBlockForever, 2)
-  		throw("unreachable")
-  	}
+    if c == nil {
+      if !block {
+        return false
+      }
+      gopark(nil, nil, waitReasonChanSendNilChan, traceBlockForever, 2)
+      throw("unreachable")
+    }
   }
   ```
 

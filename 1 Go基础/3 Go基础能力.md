@@ -238,23 +238,23 @@ Go 语言中的 **占位符（Verb）** 主要用于 `fmt` 系列函数（如 `f
 
 ```go
 type user struct {
-	name string
+  name string
 }
 
 func main() {
-	u := user{name: "Go"}
-	fmt.Printf("%+v\n", u)       // 格式化输出 {name:Go}
-	fmt.Printf("%#v\n", u)       // 输出值的Go语言表示方法 main.user{name:"Go"}
-	fmt.Printf("%T\n", u)        // 输出值的类型的Go语言表示 main.user
-	fmt.Printf("%t\n", true)     // 输出值的 true 或 false
-	fmt.Printf("%b\n", 1024)     //二进制表示
-	fmt.Printf("%c\n", 11111111) //数值对应的 Unicode 编码字符
-	fmt.Printf("%d\n", 10)       //十进制表示
-	fmt.Printf("%o\n", 8)        //八进制表示
-	fmt.Printf("%q\n", 22)       //转化为十六进制并附上单引号
-	fmt.Printf("%x\n", 1223)     //十六进制表示，用a-f表示
-	fmt.Printf("%X\n", 1223)     //十六进制表示，用A-F表示
-	fmt.Printf("%U\n", 1233)     //Unicode表示
+  u := user{name: "Go"}
+  fmt.Printf("%+v\n", u)       // 格式化输出 {name:Go}
+  fmt.Printf("%#v\n", u)       // 输出值的Go语言表示方法 main.user{name:"Go"}
+  fmt.Printf("%T\n", u)        // 输出值的类型的Go语言表示 main.user
+  fmt.Printf("%t\n", true)     // 输出值的 true 或 false
+  fmt.Printf("%b\n", 1024)     //二进制表示
+  fmt.Printf("%c\n", 11111111) //数值对应的 Unicode 编码字符
+  fmt.Printf("%d\n", 10)       //十进制表示
+  fmt.Printf("%o\n", 8)        //八进制表示
+  fmt.Printf("%q\n", 22)       //转化为十六进制并附上单引号
+  fmt.Printf("%x\n", 1223)     //十六进制表示，用a-f表示
+  fmt.Printf("%X\n", 1223)     //十六进制表示，用A-F表示
+  fmt.Printf("%U\n", 1233)     //Unicode表示
 }
 ```
 
@@ -264,11 +264,11 @@ func main() {
 
 ```go
 type StructName struct {
-    FieldName FieldType `key1:"value1" key2:"value2"`
+  FieldName FieldType `key1:"value1" key2:"value2"`
 }
 ```
 
-这些标签是供**反射机制（reflect）**读取的元信息，Go 自身不会解析或验证内容。不同的库（`encoding/json`, `yaml`, `gorm`, `validator` 等）会根据各自的 `key` 去解释相应部分。
+这些标签是供**反射机制（reflect）** 读取的元信息，Go 自身不会解析或验证内容。不同的库（`encoding/json`, `yaml`, `gorm`, `validator` 等）会根据各自的 `key` 去解释相应部分。
 
 | 标签       | 来源/用途                   | 示例                              | 说明                        |
 | ---------- | --------------------------- | --------------------------------- | --------------------------- |
@@ -314,16 +314,16 @@ fmt.Println(f.Tag.Get("json")) // 读取 json 标签
 package main
 
 import (
-    "encoding/json"
-    "fmt"
+  "encoding/json"
+  "fmt"
 )
 
 type User struct {
-    ID       int     `json:"id"`
-    Name     string  `json:"name,omitempty"`
-    Age      int     `json:"age,string"`
-    Password string  `json:"-"`           // 永远不输出
-    Score    float64 `json:",omitempty"`  // 使用默认名 "score"
+  ID       int     `json:"id"`
+  Name     string  `json:"name,omitempty"`
+  Age      int     `json:"age,string"`
+  Password string  `json:"-"`           // 永远不输出
+  Score    float64 `json:",omitempty"`  // 使用默认名 "score"
 }
 
 func main() {

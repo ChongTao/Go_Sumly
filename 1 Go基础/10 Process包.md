@@ -4,27 +4,27 @@ Go 中的 **`os.Process`** 是操作系统进程管理的核心结构之一，�
 
 ```go
 type Process struct {
-	Pid int
-
-	// state contains the atomic process state.
-	//
-	// This consists of the processStatus fields,
-	// which indicate if the process is done/released.
-	state atomic.Uint32
-
-	// Used only when handle is nil
-	sigMu sync.RWMutex // avoid race between wait and signal
-
-	// handle, if not nil, is a pointer to a struct
-	// that holds the OS-specific process handle.
-	// This pointer is set when Process is created,
-	// and never changed afterward.
-	// This is a pointer to a separate memory allocation
-	// so that we can use runtime.AddCleanup.
-	handle *processHandle
-
-	// cleanup is used to clean up the process handle.
-	cleanup runtime.Cleanup
+    Pid int
+    
+    // state contains the atomic process state.
+    //
+    // This consists of the processStatus fields,
+    // which indicate if the process is done/released.
+    state atomic.Uint32
+    
+    // Used only when handle is nil
+    sigMu sync.RWMutex // avoid race between wait and signal
+    
+    // handle, if not nil, is a pointer to a struct
+    // that holds the OS-specific process handle.
+    // This pointer is set when Process is created,
+    // and never changed afterward.
+    // This is a pointer to a separate memory allocation
+    // so that we can use runtime.AddCleanup.
+    handle *processHandle
+    
+    // cleanup is used to clean up the process handle.
+    cleanup runtime.Cleanup
 }
 ```
 

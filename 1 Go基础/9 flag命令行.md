@@ -4,26 +4,26 @@ Go 的 **`flag` 包** 是标准库中用于解析命令行参数的工具，支�
 
 ```go
 import (
-	"flag"
-	"fmt"
+    "flag"
+    "fmt"
 )
 
 var (
-	intflag  int
-	strflag  string
-	boolflag bool
+    intflag  int
+    strflag  string
+    boolflag bool
 )
 
 func init() {
-	flag.IntVar(&intflag, "intflag", 0, "int flag")
-	flag.StringVar(&strflag, "strflag", "", "string flag")
-	flag.BoolVar(&boolflag, "boolflag", false, "bool flag")
+    flag.IntVar(&intflag, "intflag", 0, "int flag")
+    flag.StringVar(&strflag, "strflag", "", "string flag")
+    flag.BoolVar(&boolflag, "boolflag", false, "bool flag")
 }
 func main() {
-	flag.Parse()
-	fmt.Println("int flag:", intflag)
-	fmt.Println("str flag:", strflag)
-	fmt.Println("bool flag:", boolflag)
+    flag.Parse()
+    fmt.Println("int flag:", intflag)
+    fmt.Println("str flag:", strflag)
+    fmt.Println("bool flag:", boolflag)
 }
 ```
 
