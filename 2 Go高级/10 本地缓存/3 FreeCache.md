@@ -25,8 +25,8 @@
 
 ```go
 type Cache struct {
-	locks    [segmentCount]sync.Mutex
-	segments [segmentCount]segment  // 分片
+    locks    [segmentCount]sync.Mutex
+    segments [segmentCount]segment  // 分片
 }
 ```
 
