@@ -41,9 +41,9 @@ func makechan(t *chantype, size int) *hchan
 
 ```go
 type ChanType struct {
-	Type
-	Elem *Type
-	Dir  ChanDir
+    Type
+    Elem *Type
+    Dir  ChanDir
 }
 ```
 

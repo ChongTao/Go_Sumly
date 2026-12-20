@@ -23,8 +23,8 @@ buckets是一个指针，指向bmap
 ```go
 type bmap struct {
     // OldMapBucketCountBits = 3 // log2 of number of elements in a bucket.
-	// OldMapBucketCount     = 1 << OldMapBucketCountBits
-	tophash [abi.OldMapBucketCount]uint8 
+    // OldMapBucketCount     = 1 << OldMapBucketCountBits
+    tophash [abi.OldMapBucketCount]uint8 
 }
 ```
 
