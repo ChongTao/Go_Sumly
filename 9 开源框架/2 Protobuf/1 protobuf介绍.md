@@ -4,8 +4,6 @@ protobuf即protocol Buffers，是一种轻便高效的结构化数据存储格�
 
 Protobuf 在 `.proto` 定义需要处理的结构化数据，可以通过 `protoc` 工具，将 `.proto` 文件转换为 C、C++、Golang、Java、Python 等多种语言的代码，兼容性好，易于使用
 
-
-
 # 2 安装
 
 安装流程参考[windows安装protoc、protoc-gen-go、protoc-gen-go-grpc-CSDN博客](https://blog.csdn.net/YouMing_Li/article/details/134895264)
@@ -37,27 +35,27 @@ message Student {
 package main
 
 import (
-	"github.com/golang/protobuf/proto"
-	"log"
+  "github.com/golang/protobuf/proto"
+  "log"
 )
 
 func main() {
-	test := &Student{
-		Name:   "test1",
-		Male:   false,
-		Scores: []int32{1, 2, 3},
-	}
+  test := &Student{
+    Name:   "test1",
+    Male:   false,
+    Scores: []int32{1, 2, 3},
+  }
 
-	data, err := proto.Marshal(test)
-	if err != nil {
-		log.Fatal(err)
-	}
+  data, err := proto.Marshal(test)
+  if err != nil {
+    log.Fatal(err)
+  }
 	
-	newTest := &Student{}
-	err = proto.Unmarshal(data, newTest)
-	if err != nil {
-		log.Fatal(err)
-	}
+  newTest := &Student{}
+  err = proto.Unmarshal(data, newTest)
+  if err != nil {
+    log.Fatal(err)
+  }
 }
 ```
 

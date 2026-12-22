@@ -116,21 +116,21 @@ conn, err := grpc.DialContext(
 因此Google官网推荐使用`NewClient`作为客户端构造函数将`Dial`细节全部封装，如下示例：
 
 ```go
-	conn, err := grpc.NewClient("127.0.0.1:8000",
-		grpc.WithTransportCredentials(insecure.NewCredentials()),
-		grpc.WithDefaultServiceConfig(`{"loadBalancingConfig": [{"round_robin":{}}]}`),
-		grpc.WithKeepaliveParams(keepalive.ClientParameters{
-			Time:    30 * time.Second,
-			Timeout: 30 * time.Second,
-		}),
-	)
-	if err != nil {
-		logger.Errorf(meta, "create grpc client error: %v", err)
-		return err
-	}
+    conn, err := grpc.NewClient("127.0.0.1:8000",
+        grpc.WithTransportCredentials(insecure.NewCredentials()),
+        grpc.WithDefaultServiceConfig(`{"loadBalancingConfig": [{"round_robin":{}}]}`),
+        grpc.WithKeepaliveParams(keepalive.ClientParameters{
+            Time:    30 * time.Second,
+            Timeout: 30 * time.Second,
+        }),
+    )
+    if err != nil {
+        logger.Errorf(meta, "create grpc client error: %v", err)
+        return err
+    }
     defer conn.Close()
-
-	// 创建客户端
+    
+    // 创建客户端
     client := pb.NewMyServiceClient(conn)
     // 执行方法
     resp, err := client.MyMethod(context.Background(), &pb.MyRequest{})

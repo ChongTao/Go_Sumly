@@ -50,16 +50,16 @@ Go为每一个`defer`语句生成一个`_defer`结构体实例。这个结构体
 
 ```go
 type Stu struct {
-	Name string
+    Name string
 }
 
 func main() {
-	fmt.Printf("%v\n", Stu{"Tom"}) // {Tom}
-	fmt.Printf("%+v\n", Stu{"Tom"}) // {Name:Tom}
+    fmt.Printf("%v\n", Stu{"Tom"}) // {Tom}
+    fmt.Printf("%+v\n", Stu{"Tom"}) // {Name:Tom}
 }
 ```
 
-# 2个interface可以比较
+# 2个interface可以比较吗？
 
 Go 语言中，interface 的内部实现包含了 2 个字段，类型 `T` 和 值 `V`，interface 可以使用 `==` 或 `!=` 比较。2 个 interface 相等有以下 2 种情况：
 
@@ -68,16 +68,16 @@ Go 语言中，interface 的内部实现包含了 2 个字段，类型 `T` 和 �
 
 ```go
 type Stu struct {
-	Name string
+    Name string
 }
 
 type StuInt interface{}
 
 func main() {
-	var stu1, stu2 StuInt = &Stu{"Tom"}, &Stu{"Tom"}
-	var stu3, stu4 StuInt = Stu{"Tom"}, Stu{"Tom"}
-	fmt.Println(stu1 == stu2) // false
-	fmt.Println(stu3 == stu4) // true
+    var stu1, stu2 StuInt = &Stu{"Tom"}, &Stu{"Tom"}
+    var stu3, stu4 StuInt = Stu{"Tom"}, Stu{"Tom"}
+    fmt.Println(stu1 == stu2) // false
+    fmt.Println(stu3 == stu4) // true
 }
 ```
 
@@ -93,11 +93,11 @@ func main() {
 
 ```go
 func main() {
-	var p *int = nil
-	var i interface{} = p
-	fmt.Println(i == p) // true
-	fmt.Println(p == nil) // true
-	fmt.Println(i == nil) // false
+    var p *int = nil
+    var i interface{} = p
+    fmt.Println(i == p) // true
+    fmt.Println(p == nil) // true
+    fmt.Println(i == nil) // false
 }
 ```
 
